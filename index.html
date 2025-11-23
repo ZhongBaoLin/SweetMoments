@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SweetMoments - Кондитерська</title>
+    <style>
+        :root {
+            --primary-color: #ff6b8b;
+            --secondary-color: #ffd166;
+            --accent-color: #06d6a0;
+            --dark-color: #073b4c;
+            --light-color: #f8f9fa;
+            --text-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #fff9f5;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .cart-count {
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('https://wallpaper.forfun.com/fetch/75/75706b4d3c6f9b36d3a9cd306e36aaed.jpeg') no-repeat center center/cover;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 0 1rem;
+            animation: fadeInUp 1s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn:hover {
+            background-color: #ff4d73;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #ffc145;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-20px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+        }
+        
+        .filters {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin: 2rem auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .price-range {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .price-range input {
+            flex: 1;
+        }
+        
+        .price-value {
+            min-width: 60px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .categories {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .category-btn {
+            background-color: white;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-category {
+            color: var(--primary-color);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .product-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .product-ingredients {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 1rem;
+        }
+        
+        .no-products {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+        
+        /* Розділи Про нас та Контакти */
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark-color);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .feature h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        .contacts {
+            background-color: var(--light-color);
+        }
+        
+        .contact-content {
+            display: flex;
+            gap: 3rem;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-item i {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+        
+        .map {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .map iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+        }
+        
+        /* Сторінка товару */
+        .product-page {
+            display: none;
+            padding-top: 100px;
+        }
+        
+        .product-detail {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .product-detail-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .product-detail-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .product-detail-info {
+            flex: 1;
+        }
+        
+        .product-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        .product-detail-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .product-detail-description {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .product-detail-ingredients {
+            margin-bottom: 2rem;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            background-color: var(--light-color);
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 0 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+        
+        .back-btn i {
+            margin-right: 0.5rem;
+        }
+        
+        /* Кошик та оформлення замовлення */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .cart-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .close-cart {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .cart-items {
+            margin: 1.5rem 0;
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 1rem;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .cart-item-price {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            margin: 0 1rem;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 1.5rem 0;
+            padding-top: 1rem;
+            border-top: 2px solid #eee;
+        }
+        
+        .checkout-form {
+            display: none;
+            margin-top: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .order-success {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .order-success i {
+            font-size: 4rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            margin-bottom: 0.5rem;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .filters {
+                flex-direction: column;
+            }
+            
+            .product-detail {
+                flex-direction: column;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-birthday-cake"></i>
+                    <span>SweetMoments</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">Головна</a></li>
+                        <li><a href="#products">Каталог</a></li>
+                        <li><a href="#about">Про нас</a></li>
+                        <li><a href="#contacts">Контакти</a></li>
+                        <li>
+                            <a href="#" id="cart-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span class="cart-count">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-background"></div>
+        <div class="hero-content">
+            <h1>Солодкі спокуси від MillyFilly</h1>
+            <p>Найсмачніші десерти, приготовані з любов'ю та найкращими інгредієнтами</p>
+            <a href="#products" class="btn">Перейти до каталогу</a>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Головна сторінка з продуктами -->
+        <div id="main-page">
+            <!-- Розділ Про нас -->
+            <section id="about" class="section">
+                <h2 class="section-title">Про нас</h2>
+                <div class="about-content">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Кондитерська MillyFilly">
+                    </div>
+                    <div class="about-text">
+                        <h3>Наша історія</h3>
+                        <p>MillyFilly - це сімейна кондитерська, яка народилася в серці Білої Церкви у 2010 році. Все почалося з невеликої кухні, де наша засновниця Марія готувала торти для друзів та родини. Її пристрасть до кулінарії та бажання дарувати радість через солодощі перетворили хобі на успішний бізнес.</p>
+                        <p>Сьогодні MillyFilly - це команда професійних кондитерів, які створюють справжні шедеври. Ми спеціалізуємося на авторських тортах, вишуканому печиві та унікальних цукерках. Кожен наш продукт - це поєднання традиційних рецептів та сучасних трендів кондитерського мистецтва.</p>
+                        <p>Ми горді тим, що використовуємо лише натуральні інгредієнти найвищої якості. Наші десерти не містять штучних барвників, консервантів та ароматизаторів. Ми віримо, що справжній смак народжується з любов'ю до своєї справи та поваги до клієнтів.</p>
+                    </div>
+                </div>
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-heart"></i>
+                        <h4>Готуємо з любов'ю</h4>
+                        <p>Кожен десерт створюється з особливою турботою та увагою до деталей</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-leaf"></i>
+                        <h4>Натуральні інгредієнти</h4>
+                        <p>Використовуємо тільки якісні та екологічно чисті продукти</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-award"></i>
+                        <h4>Гарантія якості</h4>
+                        <p>Наші десерти відзначаються нагородками та позитивними відгуками</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-truck"></i>
+                        <h4>Доставка по Білій Церкві</h4>
+                        <p>Безкоштовна доставка по місту при замовленні від 500 грн</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Каталог продуктів -->
+            <section id="products">
+                <h2 class="section-title">Наші десерти</h2>
+                <div class="filters">
+                    <div class="filter-group">
+                        <h3>Пошук за назвою</h3>
+                        <input type="text" id="search-input" placeholder="Введіть назву продукту...">
+                    </div>
+                    <div class="filter-group">
+                        <h3>Фільтр за категорією</h3>
+                        <select id="category-filter">
+                            <option value="all">Всі категорії</option>
+                            <option value="cakes">Торти</option>
+                            <option value="cookies">Печиво</option>
+                            <option value="candies">Цукерки</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Фільтр за інгредієнтами</h3>
+                        <select id="ingredient-filter">
+                            <option value="all">Всі інгредієнти</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Фільтр за ціною</h3>
+                        <div class="price-range">
+                            <input type="range" id="price-range" min="0" max="1000" value="1000">
+                            <span class="price-value" id="price-value">1000 грн</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="categories">
+                    <button class="category-btn active" data-category="all">Всі продукти</button>
+                    <button class="category-btn" data-category="cakes">Торти</button>
+                    <button class="category-btn" data-category="cookies">Печиво</button>
+                    <button class="category-btn" data-category="candies">Цукерки</button>
+                </div>
+
+                <div class="products" id="products-container">
+                    <!-- Торти -->
+                    <div class="product-card" data-id="1" data-category="cakes" data-ingredients="шоколад ваніль" data-price="450">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Шоколадний торт" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Торт</div>
+                            <h3 class="product-title">Шоколадний торт</h3>
+                            <p class="product-description">Ніжний шоколадний торт з кремом та ягодами</p>
+                            <div class="product-ingredients">Інгредієнти: шоколад, вершки, борошно, яйця, ваніль</div>
+                            <div class="product-price">450 грн</div>
+                            <button class="btn add-to-cart">Додати в кошик</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card" data-id="2" data-category="cakes" data-ingredients="ваніль фрукти" data-price="520">
+                        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Фруктовий торт" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Торт</div>
+                            <h3 class="product-title">Фруктовий торт</h3>
+                            <p class="product-description">Легкий бісквіт зі свіжими фруктами та заварним кремом</p>
+                            <div class="product-ingredients">Інгредієнти: борошно, яйця, цукор, фрукти, ваніль</div>
+                            <div class="product-price">520 грн</div>
+                            <button class="btn add-to-cart">Додати в кошик</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card" data-id="3" data-category="cakes" data-ingredients="карамель горіхи" data-price="480">
+                        <img src="https://gotovim-doma.ru/images/recipe/d/b8/db8cdcfa8691213821f34dfec4cad092.jpg" alt="Карамельний торт" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Торт</div>
+                            <h3 class="product-title">Карамельний торт</h3>
+                            <p class="product-description">Торт з карамеллю, горіхами та вершковим кремом</p>
+                            <div class="product-ingredients">Інгредієнти: борошно, яйця, карамель, горіхи, вершки</div>
+                            <div class="product-price">480 грн</div>
+                            <button class="btn add-to-cart">Додати в кошик</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card" data-id="4" data-category="cakes" data-ingredients="ваніль фрукти" data-price="550">
+                        <img src="https://www.vkusnyblog.com/wp-content/uploads/2012/10/cheesecake-new-york-new-2.jpg" alt="Чизкейк" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Торт</div>
+                            <h3 class="product-title">Чизкейк Нью-Йорк</h3>
+                            <p class="product-description">Класичний чизкейк з ягідним соусом</p>
+                            <div class="product-ingredients">Інгредієнти: сир, вершки, яйця, печиво, ваніль, фрукти</div>
+                            <div class="product-price">550 грн</div>
+                            <button class="btn add-to-cart">Додати в кошик</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card" data-id="5" data-category="cakes" data-ingredients="шоколад горіхи" data-price="500">
+                        <img src="https://dakris.com.ua/content/images/35/480x480l50nn0/tort-niam-niam-hrafskyi-13-kh-52513474453823.png" alt="Торт Графський" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Торт</div>
+                            <h3 class="product-title">Торт "Графський"</h3>
+                            <p class="product-description">Шоколадний торт з горіхами та карамеллю</p>
+                            <div class="product-ingredients">Інгредієнти: шоколад, горіхи, карамель, борошно, яйця</div>
+                            <div class="product-price">500 грн</div>
+                            <button class="btn add-to-cart">Додати в кошик</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Печиво -->
+                    <div class="product-card" data-id="6" data-category="cookies" data-ingredients="шоколад" data-price="120">
+                        <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Шоколадне печиво" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Печиво</div>
+                            <h3 class="product-title">Шоколадне печиво</h3>
+                            <p class="product-description">М'яке печиво з шоколадними шматочками</p>
+                            <div class="product-ingredients">Інгредієнти: борошно, масло, цукор, шоколад, яйця</div>
+                            <div class="product-price">120 грн/кг</div>
+                            <button class="btn add-to-cart">Додати в кошик</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card" data-id="7" data-category="cookies" data-ingredients="ваніль" data-price="100">
+                        <img src="https://i.ytimg.com/vi/SIuc0gBA668/maxresdefault.jpg" alt="Ванільне печиво" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Печиво</div>
+                            <h3 class="product-title">Ванільне печиво</h3>
+                            <p class="product-description">Класичне ванільне печиво з цукровою пудрою</p>
+                            <div class="product-ingredients">Інгредієнти: борошно, масло, цукор, ваніль, яйця</div>
+                            <div class="product-price">100 грн/кг</div>
+                            <button class="btn add-to-cart">Додати в кошик</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card" data-id="8" data-category="cookies" data-ingredients="горіхи" data-price="150">
+                        <img src="https://delikates.ua/images/product/gorihove.jpg" alt="Горіхове печиво" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Печиво</div>
+                            <h3 class="product-title">Горіхове печиво</h3>
+                            <p class="product-description">Хрустке печиво з подрібненими горіхами</p>
+                            <div class="product-ingredients">Інгредієнти: борошно, масло, цукор, горіхи, яйця</div>
+                            <div class="product-price">150 грн/кг</div>
+                            <button class="btn add-to-cart">Додати в кошик</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card" data-id="9" data-category="cookies" data-ingredients="фрукти" data-price="130">
+                        <img src="https://happypen-photos.s3.eu-north-1.amazonaws.com/308651/pecene-pesocnoe-sarlotka-fruktovaya-s-fruktovym-povidlom-20kg-biscotti0" alt="Фруктове печиво" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Печиво</div>
+                            <h3 class="product-title">Фруктове печиво</h3>
+                            <p class="product-description">Печиво з сушеними фруктами та спеціями</p>
+                            <div class="product-ingredients">Інгредієнти: борошно, масло, цукор, фрукти, спеції</div>
+                            <div class="product-price">130 грн/кг</div>
+                            <button class="btn add-to-cart">Додати в кошик</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card" data-id="10" data-category="cookies" data-ingredients="карамель" data-price="140">
+                        <img src="https://shuba.life/static/content/thumbs/1824x912/d/66/cmn3vn---c2x1x50px50p-up--01767a7dde56bf8abeba3484c5e1666d.jpg" alt="Карамельне печиво" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Печиво</div>
+                            <h3 class="product-title">Карамельне печиво</h3>
+                            <p class="product-description">М'яке печиво з карамельною начинкою</p>
+                            <div class="product-ingredients">Інгредієнти: борошно, масло, цукор, карамель, яйця</div>
+                            <div class="product-price">140 грн/кг</div>
+                            <button class="btn add-to-cart">Додати в кошик</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Цукерки -->
+                    <div class="product-card" data-id="11" data-category="candies" data-ingredients="шоколад горіхи" data-price="200">
+                        <img src="https://tickikids.ams3.cdn.digitaloceanspaces.com/z1.cache/gallery/activities/23689/image_5aa57ece1e0a48.96421234.jpg" alt="Шоколадні цукерки" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Цукерки</div>
+                            <h3 class="product-title">Шоколадні цукерки</h3>
+                            <p class="product-description">Різноманітні шоколадні цукерки з начинками</p>
+                            <div class="product-ingredients">Інгредієнти: шоколад, горіхи, карамель, вершки</div>
+                            <div class="product-price">200 грн/кг</div>
+                            <button class="btn add-to-cart">Додати в кошик</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card" data-id="12" data-category="candies" data-ingredients="карамель" data-price="180">
+                        <img src="https://images.unsplash.com/photo-1575224300306-1b8da36134ec?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Карамель" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Цукерки</div>
+                            <h3 class="product-title">Карамель</h3>
+                            <p class="product-description">Різнокольорова карамель з фруктовими смаками</p>
+                            <div class="product-ingredients">Інгредієнти: цукор, патока, фрукти, барвники</div>
+                            <div class="product-price">180 грн/кг</div>
+                            <button class="btn add-to-cart">Додати в кошик</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card" data-id="13" data-category="candies" data-ingredients="фрукти" data-price="220">
+                        <img src="https://lubystok.shop/uploads/images/other/lolly_pop_1.JPG" alt="Фруктові цукерки" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Цукерки</div>
+                            <h3 class="product-title">Фруктові цукерки</h3>
+                            <p class="product-description">Жувальні цукерки з натуральними фруктовими соками</p>
+                            <div class="product-ingredients">Інгредієнти: цукор, желатин, фрукти, соки</div>
+                            <div class="product-price">220 грн/кг</div>
+                            <button class="btn add-to-cart">Додати в кошик</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card" data-id="14" data-category="candies" data-ingredients="шоколад карамель" data-price="240">
+                        <img src="https://nyam-nyam-5.com/s3/cache/media/img_628_1x/4b297388-a669-49cc-8dda-cdadcaf3f583.jpg" alt="Шоколадно-карамельні цукерки" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Цукерки</div>
+                            <h3 class="product-title">Шоколадно-карамельні цукерки</h3>
+                            <p class="product-description">Цукерки з карамельною начинкою в шоколаді</p>
+                            <div class="product-ingredients">Інгредієнти: шоколад, карамель, вершки, масло</div>
+                            <div class="product-price">240 грн/кг</div>
+                            <button class="btn add-to-cart">Додати в кошик</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card" data-id="15" data-category="candies" data-ingredients="горіхи карамель" data-price="210">
+                        <img src="https://recipe.tsybulska.com/wp-content/uploads/2022/12/Hryliazhni-tsukerky.jpg" alt="Горіхові цукерки" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Цукерки</div>
+                            <h3 class="product-title">Горіхові цукерки</h3>
+                            <p class="product-description">Цукерки з цілими горіхами в карамелі</p>
+                            <div class="product-ingredients">Інгредієнти: цукор, патока, горіхи, карамель</div>
+                            <div class="product-price">210 грн/кг</div>
+                            <button class="btn add-to-cart">Додати в кошик</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Розділ Контакти -->
+            <section id="contacts" class="section contacts">
+                <h2 class="section-title">Наші контакти</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Зв'яжіться з нами</h3>
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <strong>Адреса:</strong>
+                                    <p>м. Біла Церква, вул. Соборна, 25</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <strong>Телефон:</strong>
+                                    <p>+38 (04563) 7-25-80</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <strong>Email:</strong>
+                                    <p>info@millyfilly.com.ua</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <strong>Години роботи:</strong>
+                                    <p>Пн-Пт: 9:00 - 20:00</p>
+                                    <p>Сб-Нд: 10:00 - 18:00</p>
+                                </div>
+                            </div>
+                        </div>
+                        <h3>Доставка</h3>
+                        <p>Ми здійснюємо безкоштовну доставку по Білій Церкві при замовленні від 500 грн. Для замовлень меншої суми доставка коштує 50 грн.</p>
+                        <p>Також можливе самовивіз з нашої кондитерської за адресою вул. Соборна, 25.</p>
+                    </div>
+                    <div class="map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2580.126867327216!2d30.110259276533607!3d49.79687103868297!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d3425d0e2c5c3f%3A0x6d5e2b9a5b8e3e1f!2z0LLRg9C70LjRhtGPINCh0L7QsdC-0YDQstC40YbRjCwgMjUsINCR0LvQuNCy0L7RgNGB0LosINCR0LvQuNCy0L7RgNGB0LrQsNGPINC-0LHQu9Cw0YHRgtGMLCAwOTcxMDA!5e0!3m2!1suk!2sua!4v1690000000000!5m2!1suk!2sua" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Сторінка товару -->
+        <div id="product-page" class="product-page">
+            <a href="#" class="back-btn" id="back-to-products">
+                <i class="fas fa-arrow-left"></i> Назад до каталогу
+            </a>
+            
+            <div class="product-detail">
+                <div class="product-detail-image">
+                    <img id="product-detail-img" src="" alt="">
+                </div>
+                <div class="product-detail-info">
+                    <div class="product-category" id="product-detail-category"></div>
+                    <h1 class="product-detail-title" id="product-detail-title"></h1>
+                    <div class="product-detail-price" id="product-detail-price"></div>
+                    <p class="product-detail-description" id="product-detail-description"></p>
+                    <div class="product-detail-ingredients" id="product-detail-ingredients"></div>
+                    
+                    <div class="quantity-selector">
+                        <button class="quantity-btn" id="decrease-quantity">-</button>
+                        <input type="number" class="quantity-input" id="product-quantity" value="1" min="1">
+                        <button class="quantity-btn" id="increase-quantity">+</button>
+                    </div>
+                    
+                    <button class="btn" id="add-to-cart-detail">Додати в кошик</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальне вікно кошика -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-content">
+            <button class="close-cart" id="close-cart">&times;</button>
+            <h2>Ваш кошик</h2>
+            
+            <div class="cart-items" id="cart-items">
+                <!-- Тут будуть товари з кошика -->
+            </div>
+            
+            <div class="cart-total">
+                <span>Загальна сума:</span>
+                <span id="cart-total-price">0 грн</span>
+            </div>
+            
+            <button class="btn" id="checkout-btn">Оформити замовлення</button>
+            
+            <!-- Форма оформлення замовлення -->
+            <div class="checkout-form" id="checkout-form">
+                <h3>Оформлення замовлення</h3>
+                
+                <div class="form-group">
+                    <label for="customer-name">Ім'я</label>
+                    <input type="text" id="customer-name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customer-phone">Телефон</label>
+                    <input type="tel" id="customer-phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customer-email">Email</label>
+                    <input type="email" id="customer-email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="customer-address">Адреса доставки</label>
+                    <textarea id="customer-address" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="order-comments">Коментар до замовлення</label>
+                    <textarea id="order-comments"></textarea>
+                </div>
+                
+                <button class="btn" id="submit-order">Підтвердити замовлення</button>
+            </div>
+            
+            <!-- Повідомлення про успішне замовлення -->
+            <div class="order-success" id="order-success">
+                <i class="fas fa-check-circle"></i>
+                <h3>Дякуємо за ваше замовлення!</h3>
+                <p>Ми зв'яжемося з вами найближчим часом для підтвердження.</p>
+                <button class="btn" id="close-order-success">Продовжити покупки</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Про нас</h3>
+                    <p>MillyFilly - це сімейна кондитерська з Білої Церкви, яка готує смачні десерти з 2010 року. Ми використовуємо тільки натуральні інгредієнти та традиційні рецепти.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакти</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> м. Біла Церква, вул. Соборна, 25</p>
+                    <p><i class="fas fa-phone"></i> +38 (04563) 7-25-80</p>
+                    <p><i class="fas fa-envelope"></i> info@millyfilly.com.ua</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Години роботи</h3>
+                    <p>Пн-Пт: 9:00 - 20:00</p>
+                    <p>Сб-Нд: 10:00 - 18:00</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Соціальні мережі</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 MillyFilly. Всі права захищені.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Дані про інгредієнти для кожної категорії
+        const ingredientsByCategory = {
+            'all': ['шоколад', 'ваніль', 'фрукти', 'горіхи', 'карамель'],
+            'cakes': ['шоколад', 'ваніль', 'фрукти', 'горіхи', 'карамель'],
+            'cookies': ['шоколад', 'ваніль', 'фрукти', 'горіхи', 'карамель'],
+            'candies': ['шоколад', 'фрукти', 'горіхи', 'карамель']
+        };
+
+        // Змінні для роботи з кошиком
+        let cart = [];
+        let currentProductId = null;
+
+        // Фільтрація продуктів
+        document.addEventListener('DOMContentLoaded', function() {
+            const products = document.querySelectorAll('.product-card');
+            const searchInput = document.getElementById('search-input');
+            const categoryFilter = document.getElementById('category-filter');
+            const ingredientFilter = document.getElementById('ingredient-filter');
+            const priceRange = document.getElementById('price-range');
+            const priceValue = document.getElementById('price-value');
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            
+            // Елементи для сторінки товару
+            const mainPage = document.getElementById('main-page');
+            const productPage = document.getElementById('product-page');
+            const backToProductsBtn = document.getElementById('back-to-products');
+            
+            // Елементи для кошика
+            const cartIcon = document.getElementById('cart-icon');
+            const cartModal = document.getElementById('cart-modal');
+            const closeCartBtn = document.getElementById('close-cart');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalPrice = document.getElementById('cart-total-price');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const checkoutForm = document.getElementById('checkout-form');
+            const submitOrderBtn = document.getElementById('submit-order');
+            const orderSuccess = document.getElementById('order-success');
+            const closeOrderSuccessBtn = document.getElementById('close-order-success');
+            
+            // Оновлення значення ціни
+            priceValue.textContent = priceRange.value + ' грн';
+            priceRange.addEventListener('input', function() {
+                priceValue.textContent = this.value + ' грн';
+                filterProducts();
+            });
+            
+            // Додавання обробників подій для фільтрів
+            searchInput.addEventListener('input', filterProducts);
+            categoryFilter.addEventListener('change', function() {
+                updateIngredientOptions(this.value);
+                filterProducts();
+            });
+            ingredientFilter.addEventListener('change', filterProducts);
+            
+            // Обробники для кнопок категорій
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Видаляємо активний клас з усіх кнопок
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    // Додаємо активний клас до поточної кнопки
+                    this.classList.add('active');
+                    
+                    // Оновлюємо значення фільтра категорій
+                    const category = this.getAttribute('data-category');
+                    categoryFilter.value = category;
+                    
+                    // Оновлюємо опції інгредієнтів
+                    updateIngredientOptions(category);
+                    
+                    filterProducts();
+                });
+            });
+            
+            // Функція оновлення опцій інгредієнтів
+            function updateIngredientOptions(category) {
+                const ingredientSelect = document.getElementById('ingredient-filter');
+                
+                // Очищаємо поточні опції
+                ingredientSelect.innerHTML = '<option value="all">Всі інгредієнти</option>';
+                
+                // Додаємо нові опції згідно з категорією
+                if (ingredientsByCategory[category]) {
+                    ingredientsByCategory[category].forEach(ingredient => {
+                        const option = document.createElement('option');
+                        option.value = ingredient;
+                        option.textContent = ingredient.charAt(0).toUpperCase() + ingredient.slice(1);
+                        ingredientSelect.appendChild(option);
+                    });
+                }
+            }
+            
+            // Ініціалізація опцій інгредієнтів
+            updateIngredientOptions('all');
+            
+            // Функція фільтрації продуктів
+            function filterProducts() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const selectedCategory = categoryFilter.value;
+                const selectedIngredient = ingredientFilter.value;
+                const maxPrice = parseInt(priceRange.value);
+                
+                let visibleCount = 0;
+                
+                products.forEach(product => {
+                    const title = product.querySelector('.product-title').textContent.toLowerCase();
+                    const category = product.getAttribute('data-category');
+                    const ingredients = product.getAttribute('data-ingredients');
+                    const price = parseInt(product.getAttribute('data-price'));
+                    
+                    const matchesSearch = title.includes(searchTerm);
+                    const matchesCategory = selectedCategory === 'all' || category === selectedCategory;
+                    const matchesIngredient = selectedIngredient === 'all' || ingredients.includes(selectedIngredient);
+                    const matchesPrice = price <= maxPrice;
+                    
+                    if (matchesSearch && matchesCategory && matchesIngredient && matchesPrice) {
+                        product.style.display = 'block';
+                        visibleCount++;
+                    } else {
+                        product.style.display = 'none';
+                    }
+                });
+                
+                // Показати повідомлення, якщо не знайдено жодного продукту
+                const noProductsMessage = document.querySelector('.no-products');
+                if (visibleCount === 0) {
+                    if (!noProductsMessage) {
+                        const message = document.createElement('div');
+                        message.className = 'no-products';
+                        message.textContent = 'За вашим запитом не знайдено жодного продукту. Спробуйте змінити критерії пошуку.';
+                        document.getElementById('products-container').appendChild(message);
+                    }
+                } else if (noProductsMessage) {
+                    noProductsMessage.remove();
+                }
+            }
+            
+            // Відкриття сторінки товару
+            products.forEach(product => {
+                product.addEventListener('click', function(e) {
+                    if (!e.target.classList.contains('add-to-cart')) {
+                        const productId = this.getAttribute('data-id');
+                        showProductPage(productId);
+                    }
+                });
+                
+                // Додавання товару в кошик з головної сторінки
+                const addToCartBtn = product.querySelector('.add-to-cart');
+                addToCartBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const productId = product.getAttribute('data-id');
+                    addToCart(productId, 1);
+                });
+            });
+            
+            // Функція відображення сторінки товару
+            function showProductPage(productId) {
+                const product = document.querySelector(`.product-card[data-id="${productId}"]`);
+                if (!product) return;
+                
+                currentProductId = productId;
+                
+                // Заповнення даних на сторінці товару
+                document.getElementById('product-detail-img').src = product.querySelector('.product-image').src;
+                document.getElementById('product-detail-img').alt = product.querySelector('.product-image').alt;
+                document.getElementById('product-detail-category').textContent = product.querySelector('.product-category').textContent;
+                document.getElementById('product-detail-title').textContent = product.querySelector('.product-title').textContent;
+                document.getElementById('product-detail-price').textContent = product.querySelector('.product-price').textContent;
+                document.getElementById('product-detail-description').textContent = product.querySelector('.product-description').textContent;
+                document.getElementById('product-detail-ingredients').innerHTML = product.querySelector('.product-ingredients').innerHTML;
+                
+                // Скидання кількості
+                document.getElementById('product-quantity').value = 1;
+                
+                // Перехід на сторінку товару
+                mainPage.style.display = 'none';
+                productPage.style.display = 'block';
+                
+                // Приховуємо банер на сторінці товару
+                document.querySelector('.hero').style.display = 'none';
+                
+                // Прокрутка вгору
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            }
+            
+            // Повернення до каталогу
+            backToProductsBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                productPage.style.display = 'none';
+                mainPage.style.display = 'block';
+                
+                // Показуємо банер знову
+                document.querySelector('.hero').style.display = 'flex';
+            });
+            
+            // Управління кількістю на сторінці товару
+            document.getElementById('decrease-quantity').addEventListener('click', function() {
+                const quantityInput = document.getElementById('product-quantity');
+                if (quantityInput.value > 1) {
+                    quantityInput.value = parseInt(quantityInput.value) - 1;
+                }
+            });
+            
+            document.getElementById('increase-quantity').addEventListener('click', function() {
+                const quantityInput = document.getElementById('product-quantity');
+                quantityInput.value = parseInt(quantityInput.value) + 1;
+            });
+            
+            // Додавання товару в кошик зі сторінки товару
+            document.getElementById('add-to-cart-detail').addEventListener('click', function() {
+                const quantity = parseInt(document.getElementById('product-quantity').value);
+                addToCart(currentProductId, quantity);
+                
+                // Показати кошик
+                showCart();
+            });
+            
+            // Функція додавання товару в кошик
+            function addToCart(productId, quantity) {
+                const product = document.querySelector(`.product-card[data-id="${productId}"]`);
+                if (!product) return;
+                
+                const productTitle = product.querySelector('.product-title').textContent;
+                const productPrice = parseInt(product.getAttribute('data-price'));
+                const productImage = product.querySelector('.product-image').src;
+                
+                // Перевірка, чи товар вже є в кошику
+                const existingItem = cart.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += quantity;
+                } else {
+                    cart.push({
+                        id: productId,
+                        title: productTitle,
+                        price: productPrice,
+                        image: productImage,
+                        quantity: quantity
+                    });
+                }
+                
+                updateCartUI();
+                
+                // Показати сповіщення
+                alert(`Товар "${productTitle}" додано до кошика!`);
+            }
+            
+            // Функція оновлення інтерфейсу кошика
+            function updateCartUI() {
+                // Оновлення лічильника кошика
+                const cartCount = document.querySelector('.cart-count');
+                const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+                cartCount.textContent = totalItems;
+                
+                // Оновлення вмісту кошика
+                cartItemsContainer.innerHTML = '';
+                
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p>Кошик порожній</p>';
+                    cartTotalPrice.textContent = '0 грн';
+                    return;
+                }
+                
+                let totalPrice = 0;
+                
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    totalPrice += itemTotal;
+                    
+                    const cartItemElement = document.createElement('div');
+                    cartItemElement.className = 'cart-item';
+                    cartItemElement.innerHTML = `
+                        <img src="${item.image}" alt="${item.title}" class="cart-item-image">
+                        <div class="cart-item-details">
+                            <div class="cart-item-title">${item.title}</div>
+                            <div class="cart-item-price">${item.price} грн</div>
+                        </div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn decrease-item" data-id="${item.id}">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn increase-item" data-id="${item.id}">+</button>
+                        </div>
+                        <div class="cart-item-total">${itemTotal} грн</div>
+                        <button class="btn remove-item" data-id="${item.id}"><i class="fas fa-trash"></i></button>
+                    `;
+                    
+                    cartItemsContainer.appendChild(cartItemElement);
+                });
+                
+                cartTotalPrice.textContent = `${totalPrice} грн`;
+                
+                // Додавання обробників подій для кнопок в кошику
+                document.querySelectorAll('.decrease-item').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const itemId = this.getAttribute('data-id');
+                        updateCartItemQuantity(itemId, -1);
+                    });
+                });
+                
+                document.querySelectorAll('.increase-item').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const itemId = this.getAttribute('data-id');
+                        updateCartItemQuantity(itemId, 1);
+                    });
+                });
+                
+                document.querySelectorAll('.remove-item').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const itemId = this.getAttribute('data-id');
+                        removeFromCart(itemId);
+                    });
+                });
+            }
+            
+            // Функція оновлення кількості товару в кошику
+            function updateCartItemQuantity(productId, change) {
+                const item = cart.find(item => item.id === productId);
+                if (!item) return;
+                
+                item.quantity += change;
+                
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartUI();
+                }
+            }
+            
+            // Функція видалення товару з кошика
+            function removeFromCart(productId) {
+                cart = cart.filter(item => item.id !== productId);
+                updateCartUI();
+            }
+            
+            // Відкриття кошика
+            cartIcon.addEventListener('click', function(e) {
+                e.preventDefault();
+                showCart();
+            });
+            
+            // Функція відображення кошика
+            function showCart() {
+                cartModal.style.display = 'flex';
+                checkoutForm.style.display = 'none';
+                orderSuccess.style.display = 'none';
+            }
+            
+            // Закриття кошика
+            closeCartBtn.addEventListener('click', function() {
+                cartModal.style.display = 'none';
+            });
+            
+            // Закриття кошика при кліку поза ним
+            cartModal.addEventListener('click', function(e) {
+                if (e.target === cartModal) {
+                    cartModal.style.display = 'none';
+                }
+            });
+            
+            // Перехід до оформлення замовлення
+            checkoutBtn.addEventListener('click', function() {
+                if (cart.length === 0) {
+                    alert('Кошик порожній!');
+                    return;
+                }
+                
+                checkoutForm.style.display = 'block';
+            });
+            
+            // Відправка замовлення
+            submitOrderBtn.addEventListener('click', function() {
+                const name = document.getElementById('customer-name').value;
+                const phone = document.getElementById('customer-phone').value;
+                const email = document.getElementById('customer-email').value;
+                const address = document.getElementById('customer-address').value;
+                const comments = document.getElementById('order-comments').value;
+                
+                if (!name || !phone || !address) {
+                    alert('Будь ласка, заповніть обов\'язкові поля!');
+                    return;
+                }
+                
+                // Тут можна додати логіку відправки замовлення на сервер
+                
+                // Показати повідомлення про успішне замовлення
+                checkoutForm.style.display = 'none';
+                orderSuccess.style.display = 'block';
+                
+                // Очистити кошик
+                cart = [];
+                updateCartUI();
+                
+                // Очистити форму
+                document.getElementById('customer-name').value = '';
+                document.getElementById('customer-phone').value = '';
+                document.getElementById('customer-email').value = '';
+                document.getElementById('customer-address').value = '';
+                document.getElementById('order-comments').value = '';
+            });
+            
+            // Закриття повідомлення про успішне замовлення
+            closeOrderSuccessBtn.addEventListener('click', function() {
+                cartModal.style.display = 'none';
+            });
+            
+            // Плавна прокрутка до секцій
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#' || targetId === '#products' || targetId === '#about' || targetId === '#contacts') {
+                        e.preventDefault();
+                        
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
